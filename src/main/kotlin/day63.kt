@@ -1,5 +1,27 @@
+
+private fun List<List<Char>>.isInLoop(
+    step: Triple<Int, Int, Direction>,
+    alreadyVisitedPairs: MutableList<Triple<Int, Int, Direction>>
+): Boolean {
+    val visitedPairs: MutableList<Triple<Int, Int, Direction>> = mutableListOf()
+    visitedPairs.addAll(alreadyVisitedPairs)
+
+    val obstacle = step.first + step.third.xChange to step.second + step.third.yChange
+    var nextStep = step
+    while (true) {
+        val result = this.nextStep(nextStep, obstacle)
+        if (result == null) break
+        if (visitedPairs.contains(result)) {
+            return true
+        }
+        nextStep = result
+        visitedPairs.add(nextStep)
+    }
+    return false
+}
+
 fun main() {
-    val testGarid: List<List<Char>> = readInputLines("06").map { line ->
+    val testGsrid: List<List<Char>> = readInputLines("06").map { line ->
         line.toCharArray().toList()
     }
 
@@ -16,107 +38,48 @@ fun main() {
         line.toCharArray().toList()
     }
 
-    var startX = -1;
-    var startY = -1;
+    val (startX, startY) = testGrid.findPositionOf('^')
 
-    val (rows, cols) = testGrid.size to testGrid.first().size
-
-    for (x in 0..<rows) {
-        for (y in 0..<cols) {
-            if (testGrid[x][y] == '^') {
-                startX = x
-                startY = y
-            }
-        }
-    }
     var nextStep = Triple(startX, startY, Direction.UP)
-    var visitedPairs = mutableListOf(Triple(startX, startY, Direction.UP))
+    val pairs = mutableListOf(nextStep)
     while (true) {
-        val result = testGrid.nextStep(startX, startY, nextStep.third, null) ?: break
-        val (newX, newY, nextDirection) = result
-        nextStep = Triple(newX, newY, nextDirection)
-        startX += nextDirection.xChange
-        startY += nextDirection.yChange
-        visitedPairs.add(Triple(startX, startY, nextDirection))
+        val result = testGrid.nextStep(nextStep, null) ?: break
+        nextStep = result
+        pairs.add(nextStep)
     }
     var loopCount = 0
-    visitedPairs.forEach { (x,y,_) ->
-        var hasExit = false
-        var nextStep1 = Triple(startX, startY, Direction.UP)
-        for (i in 1..10) {
-            val result = testGrid.nextStep(startX, startY, nextStep1.third, x to y)
-            if(result == null) {
-                hasExit = true
-                break
+    nextStep = Triple(startX, startY, Direction.UP)
+    pairs.toSet().drop(1).forEach { pair ->
+        val newGrid = testGrid.replaceAt(pair.first, pair.second, '#')
+        var breaker = 0
+        while (true) {
+            val result = newGrid.nextStep(nextStep, null) ?: break
+            nextStep = result
+            breaker++
+            if(breaker > 10000) {
+                loopCount++
+                break;
             }
-            val (newX, newY, nextDirection) = result
-            nextStep1 = Triple(newX, newY, nextDirection)
-            startX += nextDirection.xChange
-            startY += nextDirection.yChange
-
         }
-
-        if (!hasExit) loopCount++
-        hasExit = false
     }
-
-
 
     println(loopCount)
-
-    println(visitedPairs.map { it.first to it.second }.toSet().sumOf { it -> 1.toLong() })
-
-
-}
-
-private fun List<List<Char>>.tryObstacle(
-    startX: Int,
-    startY: Int,
-    third: Direction,
-    pairs: MutableList<Triple<Int, Int, Direction>>
-): Boolean {
-    var newStepWithObstacle = this.nextStep(startX , startY , third, null) ?: return false
-    val (newX, newY, nextDirection) = newStepWithObstacle
-    var ahX = newX
-    var ahY = newY
-
-    var hereItIs = false
-    while (this.getOrNull(ahX)?.getOrNull(ahY) != null) {
-        val contains = pairs.contains(Triple(ahX, ahY, nextDirection))
-        if (contains) hereItIs = true
-        ahX += nextDirection.xChange
-        ahY += nextDirection.yChange
-    }
-
-    return hereItIs
+    println(pairs.map { it.first to it.second }.toSet().sumOf { it -> 1.toLong() })
 }
 
 private fun List<List<Char>>.nextStep(
-    startX: Int,
-    startY: Int,
-    direction: Direction,
+    nextStep: Triple<Int, Int, Direction>,
     nextObstacle: Pair<Int, Int>?
 ): Triple<Int, Int, Direction>? {
+    val (startX,startY, direction) = nextStep
     val newX = startX + direction.xChange
     val newY = startY + direction.yChange
     val nextStepChar = this.getOrNull(newX)?.getOrNull(newY)
-    return if (nextStepChar != '#' && nextStepChar != null) {
-        if (nextObstacle?.first == newX && nextObstacle.second == startY) {
-            Triple(newX, newY, direction)
-        } else {
-            Triple(
-                newX, newY, when (direction) {
-                    Direction.RIGHT -> Direction.DOWN
-                    Direction.DOWN -> Direction.LEFT
-                    Direction.LEFT -> Direction.UP
-                    Direction.UP -> Direction.RIGHT
-                    else -> direction
-                }
-            )
-        }
-    } else if (nextStepChar == '#') {
+    return if (nextStepChar != '#' && nextStepChar != null && (nextObstacle == null || nextObstacle.first != newX && nextObstacle.second != newY)) {
+        Triple(newX, newY, direction)
+    } else if (nextStepChar == '#'|| nextObstacle?.first == newX && nextObstacle.second == newY) {
         Triple(
-            newX, newY, when (direction) {
+            startX, startY, when (direction) {
                 Direction.RIGHT -> Direction.DOWN
                 Direction.DOWN -> Direction.LEFT
                 Direction.LEFT -> Direction.UP
@@ -126,5 +89,29 @@ private fun List<List<Char>>.nextStep(
         )
     } else {
         null
+    }
+}
+
+private fun List<List<Char>>.findPositionOf(char: Char): Pair<Int, Int> {
+    val (rows, cols) = this.size to this.first().size
+    var startX = -1;
+    var startY = -1;
+    for (x in 0..<rows) {
+        for (y in 0..<cols) {
+            if (this[x][y] == char) {
+                startX = x
+                startY = y
+            }
+        }
+    }
+
+    return startX to startY
+}
+
+fun List<List<Char>>.replaceAt(x: Int, y: Int, newChar: Char): List<List<Char>> {
+    return this.mapIndexed { rowIndex, row ->
+        row.mapIndexed { colIndex, currentChar ->
+            if (rowIndex == x && colIndex == y) newChar else currentChar
+        }
     }
 }
