@@ -1,19 +1,6 @@
 import Direction.DIAGONAL_DOWN_LEFT
 import Direction.DIAGONAL_DOWN_RIGHT
 
-enum class Direction(val xChange: Int, val yChange: Int) {
-    RIGHT(0, 1),
-    DOWN(1, 0),
-    DIAGONAL_DOWN_RIGHT(1, 1),
-    DIAGONAL_DOWN_LEFT(1, -1),
-    LEFT(0, -1),
-    UP(-1, 0),
-    DIAGONAL_UP_LEFT(-1, -1),
-    DIAGONAL_UP_RIGHT(-1, 1);
-
-    fun turnRight(): Direction = values()[(ordinal + 1) % values().size]
-}
-
 private fun List<List<Char>>.findWord(startX: Int, startY: Int, direction: Direction, targetWord: String): Boolean {
     targetWord.forEachIndexed { index, currChar ->
         val newX = startX + index * direction.xChange

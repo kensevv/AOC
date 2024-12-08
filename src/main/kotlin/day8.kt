@@ -7,7 +7,8 @@ fun main() {
 
     val task1 = determinePossibleAntidotePositions(
         groupedAntennaToPositions,
-        exampleGrid
+        exampleGrid,
+        requireExactDistance = true
     ).size
 
     val task2 = determinePossibleAntidotePositions(
@@ -21,57 +22,56 @@ fun main() {
 }
 
 private fun determinePossibleAntidotePositions(
-    groupedAntennaToPositions: Map<Char, List<Pair<Int, Int>>>,
+    groupedAntennaToPositions: Map<Char, List<GridPosition>>,
     exampleGrid: List<List<Char>>,
     requireExactDistance: Boolean = true
-) = groupedAntennaToPositions.map { (antenna, positions) ->
-    antenna to positions.mapIndexed { index, currPoss ->
-        val possibleAntiNodePositions = positions.drop(index + 1).map { nextPos ->
-            val difference = nextPos.first - currPoss.first to nextPos.second - currPoss.second
-            val antiDotePositions = mutableListOf<Pair<Int, Int>>()
-            var positiveCheckPosition = Pair(nextPos.first + difference.first, nextPos.second + difference.second)
-            var negativeCheckPosition = Pair(currPoss.first - difference.first, currPoss.second - difference.second)
+) = groupedAntennaToPositions.map { (_, positions) ->
+    positions.mapIndexed { index, currAntennaPoss ->
+        val possibleAntiNodePositions = positions.drop(index + 1).map { nextAntennaPos ->
+            val antiNodePositions = mutableListOf<GridPosition>()
 
-            while (exampleGrid.getOrNull(negativeCheckPosition.first)
-                    ?.getOrNull(negativeCheckPosition.second) != null
-            ) {
-                antiDotePositions.add(negativeCheckPosition)
+            val difference = nextAntennaPos.x - currAntennaPoss.x to nextAntennaPos.y - currAntennaPoss.y
+            var positiveCheckPosition =
+                GridPosition(nextAntennaPos.x + difference.first, nextAntennaPos.y + difference.second)
+            var negativeCheckPosition =
+                GridPosition(currAntennaPoss.x - difference.first, currAntennaPoss.y - difference.second)
+
+            while (exampleGrid.getOrNull(negativeCheckPosition.x)?.getOrNull(negativeCheckPosition.y) != null) {
+                antiNodePositions.add(negativeCheckPosition)
                 if (requireExactDistance) break
-                negativeCheckPosition = Pair(
-                    negativeCheckPosition.first - difference.first,
-                    negativeCheckPosition.second - difference.second
+                negativeCheckPosition = GridPosition(
+                    negativeCheckPosition.x - difference.first,
+                    negativeCheckPosition.y - difference.second
                 )
             }
-            while (exampleGrid.getOrNull(positiveCheckPosition.first)
-                    ?.getOrNull(positiveCheckPosition.second) != null
-            ) {
-                antiDotePositions.add(positiveCheckPosition)
+            while (exampleGrid.getOrNull(positiveCheckPosition.x)?.getOrNull(positiveCheckPosition.y) != null) {
+                antiNodePositions.add(positiveCheckPosition)
                 if (requireExactDistance) break
-                positiveCheckPosition = Pair(
-                    positiveCheckPosition.first + difference.first,
-                    positiveCheckPosition.second + difference.second
+                positiveCheckPosition = GridPosition(
+                    positiveCheckPosition.x + difference.first,
+                    positiveCheckPosition.y + difference.second
                 )
             }
-            antiDotePositions
+            antiNodePositions
         }.flatten()
         possibleAntiNodePositions.let {
-            if (requireExactDistance) possibleAntiNodePositions else possibleAntiNodePositions.plus(currPoss)
+            if (requireExactDistance) possibleAntiNodePositions else possibleAntiNodePositions.plus(currAntennaPoss)
         }
     }.flatten()
-}.map { it.second }.flatten().toSet()
+}.flatten().toSet()
 
-fun List<List<Char>>.getAntennaToPositionsMap(): Map<Char, List<Pair<Int, Int>>> {
-    val antennaPositions = mutableListOf<Triple<Char, Int, Int>>()
+fun List<List<Char>>.getAntennaToPositionsMap(): Map<Char, List<GridPosition>> {
+    val antennaPositions = mutableListOf<Pair<Char, GridPosition>>()
     val (rows, cols) = this.size to this.first().size
     for (x in 0..<rows) {
         for (y in 0..<cols) {
             if (this[x][y] != '.') {
-                antennaPositions.add(Triple(this[x][y], x, y))
+                antennaPositions.add(Pair(this[x][y], GridPosition(x, y)))
             }
         }
     }
     return antennaPositions.groupBy { it.first }
-        .mapValues { (_, values) -> values.map { it.second to it.third } }
+        .mapValues { (_, values) -> values.map { it.second } }
 }
 //............     ......X....X
 //........0...     ...X....0...

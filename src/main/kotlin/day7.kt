@@ -28,25 +28,26 @@ private fun calculatePossibleLines(
                 else -> acc
             }
         }
-        attemptResult == line.first
+
+        (attemptResult == line.first)
     }.contains(true)
 
     if (attemptCalc) line.first else 0
 }
 
-fun generateOperatorCombinations(numCount: Int, symbols: List<String>): List<List<String>> {
-    val spaces = numCount - 1
-    val maxCombination = symbols.size.toDouble().pow(spaces).toInt()
+fun generateOperatorCombinations(lineNumbersCount: Int, symbols: List<String>): List<List<String>> {
+    val operatorSpacesCount = lineNumbersCount - 1
+    val maxUniqueCombinations = symbols.size.toDouble().pow(operatorSpacesCount).toInt()
 
-    val combinations = mutableListOf<List<String>>()
-    for (i in 0 until maxCombination) {
+    val resultCombinations = mutableListOf<List<String>>()
+    for (i in 0..<maxUniqueCombinations) {
         val combination = mutableListOf<String>()
         var number = i
-        for (j in 0 until spaces) {
+        for (j in 0..<operatorSpacesCount) {
             combination.add(symbols[number % symbols.size])
             number /= symbols.size
         }
-        combinations.add(combination)
+        resultCombinations.add(combination)
     }
-    return combinations
+    return resultCombinations
 }
