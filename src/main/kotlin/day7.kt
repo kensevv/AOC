@@ -18,7 +18,7 @@ private fun calculatePossibleLines(
     input: List<Pair<Long, List<Long>>>,
     operators: List<String>
 ) = input.sumOf { line ->
-    val allOperatorPlacementCombinations = generateSymbolCombinations(line.second.size, operators)
+    val allOperatorPlacementCombinations = generateOperatorCombinations(line.second.size, operators)
     val attemptCalc = allOperatorPlacementCombinations.map { combination ->
         val attemptResult = line.second.reduceIndexed { index, acc, i ->
             when (combination.getOrNull(index - 1)) {
@@ -34,7 +34,7 @@ private fun calculatePossibleLines(
     if (attemptCalc) line.first else 0
 }
 
-fun generateSymbolCombinations(numCount: Int, symbols: List<String>): List<List<String>> {
+fun generateOperatorCombinations(numCount: Int, symbols: List<String>): List<List<String>> {
     val spaces = numCount - 1
     val maxCombination = symbols.size.toDouble().pow(spaces).toInt()
 
