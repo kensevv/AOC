@@ -1,19 +1,19 @@
 fun main() {
-    val exampleGrid = readInputLines("08").map { line ->
+    val grid = readInputLines("08").map { line ->
         line.toCharArray().toList()
     }
 
-    val groupedAntennaToPositions = exampleGrid.getAntennaToPositionsMap()
+    val groupedAntennaToPositions = grid.getAntennaToPositionsMap()
 
-    val task1 = determinePossibleAntidotePositions(
+    val task1 = determinePossibleAntiNodePositions(
         groupedAntennaToPositions,
-        exampleGrid,
+        grid,
         requireExactDistance = true
     ).size
 
-    val task2 = determinePossibleAntidotePositions(
+    val task2 = determinePossibleAntiNodePositions(
         groupedAntennaToPositions,
-        exampleGrid,
+        grid,
         requireExactDistance = false
     ).size
 
@@ -21,7 +21,7 @@ fun main() {
     println(task2)
 }
 
-private fun determinePossibleAntidotePositions(
+private fun determinePossibleAntiNodePositions(
     groupedAntennaToPositions: Map<Char, List<GridPosition>>,
     exampleGrid: List<List<Char>>,
     requireExactDistance: Boolean = true
