@@ -20,10 +20,10 @@ fun countStonesAfterBlinks(stone: Long, blinks: Long): Long {
     val result = when {
         stone == 0L -> countStonesAfterBlinks(1L, blinks - 1)
 
-        stone.toString().length % 2 == 0 -> {
-            val (leftStone, rightStone) = splitStone(stone)
+        stone.toString().length % 2 == 0 -> splitStone(stone).let { (leftStone, rightStone) ->
             countStonesAfterBlinks(leftStone, blinks - 1) + countStonesAfterBlinks(rightStone, blinks - 1)
         }
+
 
         else -> countStonesAfterBlinks(stone * 2024, blinks - 1)
     }
