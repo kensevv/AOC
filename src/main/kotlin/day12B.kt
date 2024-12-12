@@ -1,8 +1,39 @@
 fun main() {
     val actualInput = readInputLines("12")
 
-    val result = task2(actualInput)
-    println(result)
+    val example1 = ("AAAA\n" +
+            "BBCD\n" +
+            "BBCC\n" +
+            "EEEC").lines()
+
+    val example2 = ("OOOOO\n" +
+            "OXOXO\n" +
+            "OOOOO\n" +
+            "OXOXO\n" +
+            "OOOOO").lines()
+    val example3 = ("RRRRIICCFF\n" +
+            "RRRRIICCCF\n" +
+            "VVRRRCCFFF\n" +
+            "VVRCCCJFFF\n" +
+            "VVVVCJJCFE\n" +
+            "VVIVCCJJEE\n" +
+            "VVIIICJJEE\n" +
+            "MIIIIIJJEE\n" +
+            "MIIISIJEEE\n" +
+            "MMMISSJEEE").lines()
+
+    val example4 = ("AAAAAA\n" +
+            "AAABBA\n" +
+            "AAABBA\n" +
+            "ABBAAA\n" +
+            "ABBAAA\n" +
+            "AAAAAA").lines()
+
+    println(task2(actualInput)) // 838988
+//    println(task2(example1)) // 80
+//    println(task2(example2)) // 436
+//    println(task2(example3)) // 1206
+//    println(task2(example4)) // 368
 }
 
 
@@ -77,7 +108,6 @@ private fun List<String>.dfsForChar(
     }
 
 
-    var newPerimeter = perimeter
     borderMap.forEach { (x, y, direction) ->
 
         val checkInDirection = when (direction) {
@@ -89,16 +119,16 @@ private fun List<String>.dfsForChar(
                 Direction.DOWN
             }
 
-            else -> throw Error("Not implemented")
+            else -> throw IllegalArgumentException()
         }
 
         val newX = x + checkInDirection.xChange
         val newY = y + checkInDirection.yChange
         if (borderMap.contains(Triple(newX, newY, direction))) {
-            newPerimeter--
+            perimeter--
         }
 
     }
 
-    return Triple(area, newPerimeter, currentCheckVisited)
+    return Triple(area, perimeter, currentCheckVisited)
 }
