@@ -1,4 +1,4 @@
-data class GridPosition(val x: Int, val y: Int)
+data class GridPosition(var x: Int, var y: Int)
 
 enum class Direction(val xChange: Int, val yChange: Int) {
     RIGHT(0, 1),
