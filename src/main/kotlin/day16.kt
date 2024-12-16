@@ -52,7 +52,7 @@ private fun findLowestScore(maze: List<String>, start: GridPosition, end: GridPo
     val visited = mutableSetOf<Triple<Int, Int, Direction>>()
     val queue: PriorityQueue<State> = PriorityQueue(compareBy { it.score })
 
-    queue.add(State(GridPosition(start.x, start.y), Direction.DOWN, 0))
+    queue.add(State(GridPosition(start.x, start.y), Direction.RIGHT, 0))
 
     while (queue.isNotEmpty()) {
         val current = queue.poll()
@@ -67,7 +67,7 @@ private fun findLowestScore(maze: List<String>, start: GridPosition, end: GridPo
 
         val nextX = current.position.x + current.direction.xChange
         val nextY = current.position.y + current.direction.yChange
-        if (maze[nextY][nextX] != '#') {
+        if (maze[nextX][nextY] != '#') {
             queue.add(State(GridPosition(nextX, nextY), current.direction, current.score + 1))
         }
 
@@ -83,13 +83,11 @@ private fun findLowestScore(maze: List<String>, start: GridPosition, end: GridPo
     throw IllegalStateException("saddasda")
 }
 
-private fun findElem(maze: List<String>, char: Char): GridPosition {
-    for (y in maze.indices) {
-        for (x in maze[y].indices) {
-            if (maze[y][x] == char) {
-                return GridPosition(x, y)
-            }
+private fun findElem(grid: List<String>, char: Char): GridPosition {
+    for (row in grid.indices) {
+        for (col in grid[row].indices) {
+            if (grid[row][col] == char) return GridPosition(row, col)
         }
     }
-    throw IllegalArgumentException("Nema kak")
+    throw Error("asdsa")
 }
