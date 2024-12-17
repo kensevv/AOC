@@ -7,6 +7,7 @@ private data class Robot(
 
 private const val GRID_WIDTH = 101
 private const val GRID_HEIGHT = 103
+
 private val quadrantConditions = listOf(
     { position: GridPosition -> position.x > GRID_WIDTH / 2 && position.y > GRID_HEIGHT / 2 },
     { position: GridPosition -> position.x > GRID_WIDTH / 2 && position.y < GRID_HEIGHT / 2 },
@@ -17,19 +18,19 @@ private val quadrantConditions = listOf(
 fun main() {
     val robots: List<Robot> = parseInput(readInputLines("14"))
 
-    val positions: List<GridPosition> = allRobotPositionsAfter(100, robots)
+    val task1Result = allRobotPositionsAfter(seconds = 100, robots).let { finalRobotPositions ->
+        quadrantConditions.map { inQuadrantCondition ->
+            finalRobotPositions.count { pos -> inQuadrantCondition(pos) }
+        }.reduce { acc, count -> acc * count }
+    }
 
-    val task1 = quadrantConditions.map { inQuadrantCondition ->
-        positions.count { pos -> inQuadrantCondition(pos) }
-    }.reduce { acc, count -> acc * count }
-
-    println(task1)
+    println(task1Result)
 
     var seconds = 0
     var matchedCount = 0
     while (true) {
         val currentPositions = allRobotPositionsAfter(seconds, robots)
-        if (hasAdjacentRobotsOnOneLine(currentPositions, 8)) {
+        if (hasAdjacentRobotsOnOneLine(currentPositions, numberRobotsThreshold = 8)) {
             printPositions(currentPositions)
             println("SEARCH THIS: $seconds")
             matchedCount++
@@ -39,13 +40,13 @@ fun main() {
     }
 }
 
-fun hasAdjacentRobotsOnOneLine(robotPositions: List<GridPosition>, numberRobotsThreshold: Int): Boolean {
+private fun hasAdjacentRobotsOnOneLine(robotPositions: List<GridPosition>, numberRobotsThreshold: Int): Boolean {
     robotPositions.groupBy { it.x }.forEach { (_, positions) ->
         positions.sortedBy { it.y }.forEach { currentRowPosition ->
-            val alo = (0..numberRobotsThreshold).map { rep ->
-                positions.contains(GridPosition(currentRowPosition.x, currentRowPosition.y + rep))
-            }
-            if (alo.all { it }) return true
+            if ((0..numberRobotsThreshold).all { rep ->
+                    positions.contains(GridPosition(currentRowPosition.x, currentRowPosition.y + rep))
+                }
+            ) return true
         }
     }
 
