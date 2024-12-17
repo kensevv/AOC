@@ -12,12 +12,21 @@ fun main() {
     val inputRegisterC = 0
     val inputProgram = listOf(2, 4, 1, 1, 7, 5, 1, 5, 0, 3, 4, 3, 5, 5, 3, 0)
 
+//    var exRes = runProgram(inputRegisterA, inputRegisterB, inputRegisterC, inputProgram)
+//    var testAReg = 1_000_000_000
+//    val joinToString = inputProgram.joinToString(",")
+//    while (exRes != joinToString) {
+//        testAReg++
+//        exRes = runProgram(testAReg, inputRegisterB, inputRegisterC, inputProgram)
+//        println(testAReg)
+//    }
+
     val result = runProgram(inputRegisterA, inputRegisterB, inputRegisterC, inputProgram)
 
     println(result)
 }
 
-fun runProgram(initialA: Int, initialB: Int, initialC: Int, program: List<Int>): String {
+private fun runProgram(initialA: Int, initialB: Int, initialC: Int, program: List<Int>): String {
     var regA = initialA
     var regB = initialB
     var regC = initialC
@@ -53,7 +62,7 @@ fun runProgram(initialA: Int, initialB: Int, initialC: Int, program: List<Int>):
 
 }
 
-fun getComboValue(operand: Int, regA: Int, regB: Int, regC: Int): Int {
+private fun getComboValue(operand: Int, regA: Int, regB: Int, regC: Int): Int {
     return when (operand) {
         0, 1, 2, 3 -> operand
         4 -> regA
@@ -63,44 +72,44 @@ fun getComboValue(operand: Int, regA: Int, regB: Int, regC: Int): Int {
     }
 }
 
-fun step() {
+private fun step() {
 
 }
 
-fun adv(operand: Int, regA: Int, regB: Int, regC: Int): Int {
+private fun adv(operand: Int, regA: Int, regB: Int, regC: Int): Int {
     val denominator = powerOfTwoDenominator(operand, regA, regB, regC)
     return regA.div(denominator)
 }
 
-fun bxl(operand: Int, regB: Int): Int {
+private fun bxl(operand: Int, regB: Int): Int {
     return bitwiseXOR(operand, regB)
 }
 
-fun bst(operand: Int, regA: Int, regB: Int, regC: Int): Int {
+private fun bst(operand: Int, regA: Int, regB: Int, regC: Int): Int {
     return getComboValue(operand, regA, regB, regC) % 8
 }
 
-fun jns(operand: Int, regA: Int, regB: Int, regC: Int) {
+private fun jns(operand: Int, regA: Int, regB: Int, regC: Int) {
 }
 
-fun bxc(regB: Int, regC: Int): Int {
+private fun bxc(regB: Int, regC: Int): Int {
     return bitwiseXOR(regB, regC)
 }
 
-fun out(operand: Int, regA: Int, regB: Int, regC: Int): Int {
+private fun out(operand: Int, regA: Int, regB: Int, regC: Int): Int {
     return getComboValue(operand, regA, regB, regC) % 8
 }
 
-fun bdv(operand: Int, regA: Int, regB: Int, regC: Int): Int {
+private fun bdv(operand: Int, regA: Int, regB: Int, regC: Int): Int {
     val denominator = powerOfTwoDenominator(operand, regA, regB, regC)
     return regA / denominator
 }
 
-fun cdv(operand: Int, regA: Int, regB: Int, regC: Int): Int {
+private fun cdv(operand: Int, regA: Int, regB: Int, regC: Int): Int {
     return bdv(operand, regA, regB, regC)
 }
 
-fun powerOfTwoDenominator(operand: Int, regA: Int, regB: Int, regC: Int): Int {
+private fun powerOfTwoDenominator(operand: Int, regA: Int, regB: Int, regC: Int): Int {
     val exponent = getComboValue(operand, regA, regB, regC)
     var result = 1
     repeat(exponent) {
@@ -109,7 +118,7 @@ fun powerOfTwoDenominator(operand: Int, regA: Int, regB: Int, regC: Int): Int {
     return result
 }
 
-fun bitwiseXOR(a: Int, b: Int): Int {
+private fun bitwiseXOR(a: Int, b: Int): Int {
     var result = 0
     var bitPosition = 1
     var tempA = a
