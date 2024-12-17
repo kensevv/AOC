@@ -1,9 +1,5 @@
 import java.util.*
 
-// Data class to represent the state of the Reindeer in the maze
-private data class State(val position: GridPosition, val direction: Direction, val score: Int)
-
-
 fun main() {
     val maze1 = ("###############\n" +
             "#.......#....E#\n" +
@@ -41,18 +37,39 @@ fun main() {
 
     val actualInput = readInputLines("16")
 
-    val start = findElem(actualInput, 'S')
-    val end = findElem(actualInput, 'E')
+    val input = maze1
 
-    val result = findLowestScore(actualInput, start, end)
-    println(result)
+
+    val start = findElem(input, 'S')
+    val end = findElem(input, 'E')
+
+
+    val result = findLowestScore(input, start, end)
+
+    var tiles = mutableSetOf(start, end)
+
+    result.forEach { res ->
+        tiles.add(res.position)
+
+        var node = res.parent
+
+        while (node != null) {
+            tiles.add(node.position)
+            node = node.parent
+        }
+    }
+    println(tiles.size)
 }
 
-private fun findLowestScore(maze: List<String>, start: GridPosition, end: GridPosition): Int {
+private data class State(val position: GridPosition, val direction: Direction, val score: Int, val parent: State?)
+
+private fun findLowestScore(maze: List<String>, start: GridPosition, end: GridPosition): MutableSet<State> {
     val visited = mutableSetOf<Triple<Int, Int, Direction>>()
     val queue: PriorityQueue<State> = PriorityQueue(compareBy { it.score })
 
-    queue.add(State(GridPosition(start.x, start.y), Direction.RIGHT, 0))
+    queue.add(State(GridPosition(start.x, start.y), Direction.RIGHT, 0, null))
+
+    val paths = mutableSetOf<State>()
 
     while (queue.isNotEmpty()) {
         val current = queue.poll()
@@ -62,13 +79,14 @@ private fun findLowestScore(maze: List<String>, start: GridPosition, end: GridPo
         }
 
         if (current.position.x == end.x && current.position.y == end.y) {
-            return current.score
+            paths.add(current)
+            continue
         }
 
         val nextX = current.position.x + current.direction.xChange
         val nextY = current.position.y + current.direction.yChange
         if (maze[nextX][nextY] != '#') {
-            queue.add(State(GridPosition(nextX, nextY), current.direction, current.score + 1))
+            queue.add(State(GridPosition(nextX, nextY), current.direction, current.score + 1, current))
         }
 
         when (current.direction) {
@@ -76,11 +94,11 @@ private fun findLowestScore(maze: List<String>, start: GridPosition, end: GridPo
             Direction.DOWN, Direction.UP -> listOf(Direction.LEFT, Direction.RIGHT)
             else -> throw Error("sadas")
         }.forEach { clockAntiClockDir ->
-            queue.add(State(current.position, clockAntiClockDir, current.score + 1000))
+            queue.add(State(current.position, clockAntiClockDir, current.score + 1000, current))
         }
     }
 
-    throw IllegalStateException("saddasda")
+    return paths
 }
 
 private fun findElem(grid: List<String>, char: Char): GridPosition {
