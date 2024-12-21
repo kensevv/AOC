@@ -2,7 +2,7 @@ import kotlin.math.pow
 
 fun main() {
 // part 1 example
-//    val exampleRegisterA = 729L
+    val exampleRegisterA = 729L
 //    val exampleRegisterB = 0L
 //    val exampleRegisterC = 0L
 //    val exampleProgram = listOf<Long>(0, 1, 5, 4, 3, 0)
@@ -100,6 +100,7 @@ private fun runProgram(initialA: Long, initialB: Long, initialC: Long, program: 
     val output = mutableListOf<Long>()
 
     while (instructionPointer < program.size) {
+//        println("step: $instructionPointer  ->  a: $regA b: $regB c: $regC out: $output")
         val opcode = program[instructionPointer.toInt()]
         val operand = program[(instructionPointer + 1).toInt()]
 
@@ -124,7 +125,7 @@ private fun runProgram(initialA: Long, initialB: Long, initialC: Long, program: 
                 if (regA != 0L) { // jnz
 //                    print(" pointer = $operand")
                     instructionPointer = operand
-                    continue // Skip instruction change
+                    continue
                 }
 //                println()
             }
