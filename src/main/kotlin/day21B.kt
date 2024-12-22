@@ -14,7 +14,7 @@ fun main() {
     val exampleInput1 = ("029A").lines()
 
     val exampleResult = actualInput.sumOf {
-        parseNumbers(it) * getFinalMovementsForNumber(it, 25)
+        parseNumbersForDay21(it) * getFinalMovementsForNumber(it, 25)
     }
 
     println(exampleResult)

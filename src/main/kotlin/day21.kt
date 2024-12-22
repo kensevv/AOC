@@ -35,10 +35,10 @@ fun main() {
 //    }
 
     val exampleResult = exampleInput.sumOf {
-        parseNumbers(it) * getFinalMovementsForNumber(it, 3).length
+        parseNumbersForDay21(it) * getFinalMovementsForNumber(it, 3).length
     }
     val finalForNumbers = actualInput.sumOf {
-        parseNumbers(it) * getFinalMovementsForNumber(it, 3).length
+        parseNumbersForDay21(it) * getFinalMovementsForNumber(it, 3).length
     }
     println(exampleResult)
     println(finalForNumbers)
@@ -205,7 +205,7 @@ fun executeRobotMovements(line: String, directional: Boolean = true): String {
 //    throw Error("asdsa")
 //}
 
-fun parseNumbers(code: String): Int {
+fun parseNumbersForDay21(code: String): Int {
     val numericPart = code.takeWhile { it.isDigit() }
     return numericPart.toInt()
 }
