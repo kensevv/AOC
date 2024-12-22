@@ -51,7 +51,7 @@ fun main() {
 
 }
 
-fun getFinalMovementsForNumber(
+private fun getFinalMovementsForNumber(
     line: String,
     numberRobots: Int
 ): String {
@@ -88,7 +88,7 @@ fun getFinalMovementsForNumber(
 //    return stepsRobot.joinToString("")
 //}
 
-private fun executeRobotMovements(line: String, directional: Boolean = true): String {
+fun executeRobotMovements(line: String, directional: Boolean = true): String {
     var stepsRobot = ""
     var start = 'A'
     line.forEach { currentNumber ->
