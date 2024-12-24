@@ -229,13 +229,13 @@ val numpadPaths = mapOf(
         '0' to "",
         '1' to "^<",
         '2' to "^",
-        '3' to ">^",
+        '3' to "^>",
         '4' to "^^<",
         '5' to "^^",
-        '6' to ">^^",
+        '6' to "^^>",
         '7' to "^^^<",
         '8' to "^^^",
-        '9' to ">^^^"
+        '9' to "^^^>"
     ),
     '1' to mapOf(
         'A' to ">>v",
@@ -244,11 +244,11 @@ val numpadPaths = mapOf(
         '2' to ">",
         '3' to ">>",
         '4' to "^",
-        '5' to ">^",
-        '6' to ">>^",
+        '5' to "^>",
+        '6' to "^>>",
         '7' to "^^",
-        '8' to ">^^",
-        '9' to ">>^^"
+        '8' to "^^>",
+        '9' to "^^>>"
     ),
     '2' to mapOf(
         'A' to "v>",
@@ -258,10 +258,10 @@ val numpadPaths = mapOf(
         '3' to ">",
         '4' to "<^",
         '5' to "^",
-        '6' to ">^",
+        '6' to "^>",
         '7' to "<^^",
         '8' to "^^",
-        '9' to ">^^"
+        '9' to "^^>"
     ),
     '3' to mapOf(
         'A' to "v",
@@ -286,8 +286,8 @@ val numpadPaths = mapOf(
         '5' to ">",
         '6' to ">>",
         '7' to "^",
-        '8' to ">^",
-        '9' to ">>^"
+        '8' to "^>",
+        '9' to "^>>"
     ),
     '5' to mapOf(
         'A' to "vv>",
@@ -300,7 +300,7 @@ val numpadPaths = mapOf(
         '6' to ">",
         '7' to "<^",
         '8' to "^",
-        '9' to ">^"
+        '9' to "^>"
     ),
     '6' to mapOf(
         'A' to "vv",
@@ -355,7 +355,6 @@ val numpadPaths = mapOf(
         '9' to ""
     )
 )
-
 val directionalPadPaths = mapOf(
     '^' to mapOf(
         '^' to "",
@@ -380,7 +379,7 @@ val directionalPadPaths = mapOf(
     ),
     'v' to mapOf(
         '^' to "^",
-        'A' to ">^",
+        'A' to "^>",
         '<' to "<",
         'v' to "",
         '>' to ">"
