@@ -1,3 +1,4 @@
+import java.util.*
 import kotlin.math.pow
 
 fun main() {
@@ -56,9 +57,9 @@ fun main() {
     val inputWires = wires.toMutableMap()
 
     // process gates
-    val stack = gates.toMutableList()
-    while (stack.isNotEmpty()) {
-        val gate = stack.removeFirst()
+    val queue = LinkedList(gates)
+    while (queue.isNotEmpty()) {
+        val gate = queue.poll()
         val firstInputWireValue = inputWires[gate.firstInputWire]
         val secondInputWireValue = inputWires[gate.secondInputWire]
 
@@ -66,7 +67,7 @@ fun main() {
             val gateOutputValue = gate.operator.getOutputValue(firstInputWireValue, secondInputWireValue)
             inputWires[gate.outputWire] = gateOutputValue
         } else {
-            stack.add(gate)
+            queue.add(gate)
         }
     }
 
